@@ -18,8 +18,8 @@ public class ProxyService {
     }
     
     public String callMathService(int number) throws Exception {
-        String urlf = primaryUrl + "/proxy/fibwin?number=" + number;
-        String urls = secondaryUrl + "/proxy/fibwin?number=" + number;
+        String urlf = primaryUrl + "?number=" + number;
+        String urls = secondaryUrl + "?number=" + number;
         try {
             String result = makeHttpRequest(urlf);
             return result;

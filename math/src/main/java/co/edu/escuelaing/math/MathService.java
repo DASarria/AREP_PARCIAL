@@ -27,7 +27,6 @@ public class MathService {
         response.put("operation","Fibonacci con ventana K=3");
         response.put("input", String.valueOf(number));
         response.put("output", list.toString() + "|" + ventan.toString());
-        response.put("output", list.toString());
         
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
@@ -52,21 +51,16 @@ public class MathService {
     private List<Integer> ventana (List<Integer> list){
         System.out.println("Iniicpo");
         List<Integer> result = new ArrayList<>();
-        
-        int cont = 0;
         int sum = 0;
 
-        for (int i = 0; i < list.size()-1; i++) {
-            sum += list.get(i);
-            cont++;
-
-            if (cont == 3) {
-                result.add(sum);
-                cont = 0;
-                sum = 0;
+        for (int i = 0; i < list.size() - 2; i++) {
+            for (int j = i; j < i + 3; j++) {
+                sum += list.get(j);
             }
+
+            result.add(sum);
+            sum = 0;
         }
-        System.out.println(result);
         return result;
     }
     
