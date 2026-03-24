@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -21,26 +22,25 @@ public class MathService {
     
     public ResponseEntity<Map<String,String>> fibwin(int number) throws Exception{
         HashMap<String, String> response = new HashMap<>();
-        List<String> list = fib(number);
-        //List<String> ventana = ventana(list);
-        //System.out.println(ventana);
+        List<Integer> list = fib(number);
+        List<Integer> ventan = ventana(list);
         response.put("operation","Fibonacci con ventana K=3");
         response.put("input", String.valueOf(number));
-        //response.put("output", list.toString() + "|" + ventana.toString());
+        response.put("output", list.toString() + "|" + ventan.toString());
         response.put("output", list.toString());
         
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
     
-    private List<String> fib (int n) throws Exception{
-        List<String> lista = new ArrayList<>();
-        lista.add(String.valueOf(0));
-        lista.add(String.valueOf(1));
+    private List<Integer> fib (int n) throws Exception{
+        List<Integer> lista = new ArrayList<>();
+        lista.add(0);
+        lista.add(1);
         if(n>=2){
             int i = 0;
             while(i <n-1){
-                int fib = Integer.valueOf(lista.get(i)) + Integer.valueOf(lista.get(i+1));
-                lista.add(String.valueOf(fib));
+                int fib = lista.get(i) + lista.get(i+1);
+                lista.add(fib);
                 i++;
             }
         }else{
@@ -49,16 +49,24 @@ public class MathService {
         return lista;
     }
     
-    private List<String> ventana (List list){
-        List<String> result = new ArrayList<>();
-        //if(list.size() > 3){
-            int i = 0;
-            while(i < list.size()-2 ){
-                int resultado = Integer.valueOf(result.get(i)) + Integer.valueOf(result.get(i+2));
-                result.add(String.valueOf(resultado));
-                i++;
+    private List<Integer> ventana (List<Integer> list){
+        System.out.println("Iniicpo");
+        List<Integer> result = new ArrayList<>();
+        
+        int cont = 0;
+        int sum = 0;
+
+        for (int i = 0; i < list.size()-1; i++) {
+            sum += list.get(i);
+            cont++;
+
+            if (cont == 3) {
+                result.add(sum);
+                cont = 0;
+                sum = 0;
             }
-        //}
+        }
+        System.out.println(result);
         return result;
     }
     

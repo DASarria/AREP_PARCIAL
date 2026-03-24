@@ -5,10 +5,9 @@
 package co.edu.escuelaing.math;
 
 import java.util.Map;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,16 +24,11 @@ public class MathController {
         this.mathService = mathService;
     }
     
-    @GetMapping("/fibwin")
-    public int fibo(@RequestParam int number){
-        return number;
-    }
-    
-    @PostMapping
-    public ResponseEntity<Map<String,String>> hola(@RequestBody Enter request) throws Exception{
+    @GetMapping
+    public ResponseEntity<Map<String,String>> hola(@RequestParam("number") int number) throws Exception{
         ResponseEntity<Map<String, String>>result = null;
         try{
-            result = mathService.fibwin(request.getNumber());
+            result = mathService.fibwin(number);
         }catch(Exception e){
             
         }
